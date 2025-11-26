@@ -1,0 +1,1230 @@
+[
+    {
+        "id": "5f873d035d5b2570",
+        "type": "tab",
+        "label": "Main",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "1e0533c84a3160c1",
+        "type": "group",
+        "z": "5f873d035d5b2570",
+        "style": {
+            "stroke": "#999999",
+            "stroke-opacity": "1",
+            "fill": "none",
+            "fill-opacity": "1",
+            "label": true,
+            "label-position": "nw",
+            "color": "#a4a4a4"
+        },
+        "nodes": [
+            "1ccc2fa62623d386",
+            "cef27ce4ee2e222d",
+            "514d0fdf77cdf18b",
+            "a0da36cd7c825937",
+            "ca2019db48c79979",
+            "bafdd8b0dcc321a4"
+        ],
+        "x": 274,
+        "y": 39,
+        "w": 832,
+        "h": 202
+    },
+    {
+        "id": "cfeef20cfb9274f3",
+        "type": "group",
+        "z": "5f873d035d5b2570",
+        "style": {
+            "stroke": "#999999",
+            "stroke-opacity": "1",
+            "fill": "none",
+            "fill-opacity": "1",
+            "label": true,
+            "label-position": "nw",
+            "color": "#a4a4a4"
+        },
+        "nodes": [
+            "2488737459cb65e6",
+            "8acc0197b5b60f70",
+            "de6c65dc16e7916a",
+            "8976169eb6688ef8",
+            "8961f3458310f802",
+            "432a38ea4c34a7b9",
+            "b054707f34ec5632",
+            "0ab0c771ce9e3d94",
+            "49bb08f5fe7d66d4",
+            "7244446d048fa113",
+            "979ce79c483d8662",
+            "c881166342849617",
+            "445ddaf2e908ea74",
+            "d01164d6305e5df2",
+            "6f7930e71f1d86d3",
+            "03d567ab4fec6b0b",
+            "dfbb42144d9ce38b"
+        ],
+        "x": 274,
+        "y": 299,
+        "w": 1352,
+        "h": 322
+    },
+    {
+        "id": "1bc1d8215dfd6ea4",
+        "type": "group",
+        "z": "5f873d035d5b2570",
+        "style": {
+            "stroke": "#999999",
+            "stroke-opacity": "1",
+            "fill": "none",
+            "fill-opacity": "1",
+            "label": true,
+            "label-position": "nw",
+            "color": "#a4a4a4"
+        },
+        "nodes": [
+            "6e1cbfa6bedf8272",
+            "f7a10a0488c17971",
+            "dd29b19dd51d1e4b",
+            "2cd6f0258ae0f7ec",
+            "b6d3d0ff26a9ac7d",
+            "af93d58b5ad30dab",
+            "3cd08de458d61fa1",
+            "a89c6a3b22bea6f3",
+            "929fa2823cc34f2e",
+            "8a92e498bfd00196",
+            "e8b41e7370abdea1",
+            "be774bbd04f5e4e3"
+        ],
+        "x": 274,
+        "y": 879,
+        "w": 1162,
+        "h": 242
+    },
+    {
+        "id": "471442d5d925c5c7",
+        "type": "group",
+        "z": "5f873d035d5b2570",
+        "style": {
+            "stroke": "#999999",
+            "stroke-opacity": "1",
+            "fill": "none",
+            "fill-opacity": "1",
+            "label": true,
+            "label-position": "nw",
+            "color": "#a4a4a4"
+        },
+        "nodes": [
+            "e07348dcf42838c3",
+            "9c1cee12b03b84c8",
+            "1b4965497546a093",
+            "1e8c102c8677ba6f",
+            "6fdf661a9e2910b2",
+            "8cb554b691fb6d7f",
+            "d5d0a6ffe0bd6867"
+        ],
+        "x": 274,
+        "y": 679,
+        "w": 872,
+        "h": 142
+    },
+    {
+        "id": "1ccc2fa62623d386",
+        "type": "inject",
+        "z": "5f873d035d5b2570",
+        "g": "1e0533c84a3160c1",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "3600",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 390,
+        "y": 140,
+        "wires": [
+            [
+                "cef27ce4ee2e222d"
+            ]
+        ]
+    },
+    {
+        "id": "cef27ce4ee2e222d",
+        "type": "MSSQL",
+        "z": "5f873d035d5b2570",
+        "g": "1e0533c84a3160c1",
+        "mssqlCN": "098c58aa8e147812",
+        "name": "",
+        "outField": "payload",
+        "returnType": 0,
+        "throwErrors": 1,
+        "query": "select *\r\nfrom site_detail",
+        "modeOpt": "queryMode",
+        "modeOptType": "query",
+        "queryOpt": "payload",
+        "queryOptType": "editor",
+        "paramsOpt": "queryParams",
+        "paramsOptType": "none",
+        "rows": "rows",
+        "rowsType": "msg",
+        "parseMustache": true,
+        "params": [],
+        "x": 580,
+        "y": 140,
+        "wires": [
+            [
+                "514d0fdf77cdf18b",
+                "bafdd8b0dcc321a4"
+            ]
+        ]
+    },
+    {
+        "id": "514d0fdf77cdf18b",
+        "type": "function",
+        "z": "5f873d035d5b2570",
+        "g": "1e0533c84a3160c1",
+        "name": "function 2",
+        "func": "let data = msg.payload.map(({ id, site_name , sensor_type }) => ({ id, site_name , sensor_type }));\n\n// แปลง array เป็น object แบบ site_name → id\nlet site_map = data.reduce((acc, row) => {\n    if (row.site_name && row.id !== undefined) {\n        acc[row.site_name.toString().trim().toLowerCase()] = {'id':row.id , 'type':row.sensor_type};\n    }\n    return acc;\n}, {});\n\n// เก็บไว้ใน global context\nglobal.set(\"site_map\", site_map);\n\nnode.status({ fill: \"green\", shape: \"dot\", text: \"site cache loaded\" });\n\nmsg.payload = site_map;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 140,
+        "wires": [
+            [
+                "a0da36cd7c825937"
+            ]
+        ]
+    },
+    {
+        "id": "a0da36cd7c825937",
+        "type": "debug",
+        "z": "5f873d035d5b2570",
+        "g": "1e0533c84a3160c1",
+        "name": "debug 8",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1000,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "2488737459cb65e6",
+        "type": "inject",
+        "z": "5f873d035d5b2570",
+        "g": "cfeef20cfb9274f3",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 380,
+        "y": 480,
+        "wires": [
+            [
+                "8acc0197b5b60f70"
+            ]
+        ]
+    },
+    {
+        "id": "8acc0197b5b60f70",
+        "type": "function",
+        "z": "5f873d035d5b2570",
+        "g": "cfeef20cfb9274f3",
+        "name": "manage data",
+        "func": "//varialble\nlet data = global.get(\"site_map\") || {};\nlet dat = msg.payload;\n\n//function\nlet deviceName = dat.deviceName.toString().trim().toLowerCase();\nlet sensorInfo = data[deviceName];\n\n// timestamp convert to UTC\nlet timestamp = dat.gateway ? new Date(dat.gateway) : new Date();\nmsg.payload.gatewayTime = timestamp.toISOString();\n\n// battery\nlet battery = null;\nif(dat.battery !== undefined && dat.battery !== null){\n    battery = parseFloat(dat.battery);\n}\nif (sensorInfo.type !== 'O3') {\n    msg.payload.battery = battery;\n}\n\n\nif (sensorInfo) {\n    node.status({ fill: \"green\", shape: \"dot\", text: `${sensorInfo.type}` });\n    if (sensorInfo.type === 'EM300' || sensorInfo.type === 'EM320-TH' ){\n        msg.deviceType = 'EM320-TH';\n        msg.payload.site_id = sensorInfo.id;\n        msg.payload.alert = msg.payload.humidity > 80 || msg.payload.temperature > 40 ? true : false;\n    } else if (sensorInfo.type === 'EM500-PT100'){\n        msg.deviceType = sensorInfo.type;\n        msg.payload.site_id = sensorInfo.id;\n    } else if (sensorInfo.type === 'O3'){\n        msg.deviceType = sensorInfo.type;\n        msg.payload.site_id = sensorInfo.id;\n    } else if (sensorInfo.type === 'WS303'){\n        msg.deviceType = sensorInfo.type;\n        msg.payload.leakage_status = msg.payload.leakage_status === 'leak' ? 1 : 0; \n        msg.payload.site_id = sensorInfo.id;\n    } \n}else{\n    node.warn(`Device ${deviceName} not found in list`);\n    return null;\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 670,
+        "y": 480,
+        "wires": [
+            [
+                "8961f3458310f802",
+                "979ce79c483d8662",
+                "dfbb42144d9ce38b"
+            ]
+        ]
+    },
+    {
+        "id": "ca2019db48c79979",
+        "type": "comment",
+        "z": "5f873d035d5b2570",
+        "g": "1e0533c84a3160c1",
+        "name": "fetch site_id",
+        "info": "",
+        "x": 710,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "de6c65dc16e7916a",
+        "type": "mqtt in",
+        "z": "5f873d035d5b2570",
+        "g": "cfeef20cfb9274f3",
+        "name": "",
+        "topic": "milesight/uplink/#",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "f4f8377b6e1acb85",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 380,
+        "y": 560,
+        "wires": [
+            [
+                "8976169eb6688ef8",
+                "8acc0197b5b60f70"
+            ]
+        ]
+    },
+    {
+        "id": "8976169eb6688ef8",
+        "type": "debug",
+        "z": "5f873d035d5b2570",
+        "g": "cfeef20cfb9274f3",
+        "name": "debug 7",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 660,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "bafdd8b0dcc321a4",
+        "type": "debug",
+        "z": "5f873d035d5b2570",
+        "g": "1e0533c84a3160c1",
+        "name": "debug 11",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 750,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "8961f3458310f802",
+        "type": "switch",
+        "z": "5f873d035d5b2570",
+        "g": "cfeef20cfb9274f3",
+        "name": "Route by Device Type",
+        "property": "deviceType",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "EM320-TH",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "EM500-PT100",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "WS303",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "O3",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 4,
+        "x": 900,
+        "y": 480,
+        "wires": [
+            [
+                "432a38ea4c34a7b9"
+            ],
+            [
+                "b054707f34ec5632"
+            ],
+            [
+                "0ab0c771ce9e3d94"
+            ],
+            [
+                "49bb08f5fe7d66d4"
+            ]
+        ]
+    },
+    {
+        "id": "432a38ea4c34a7b9",
+        "type": "function",
+        "z": "5f873d035d5b2570",
+        "g": "cfeef20cfb9274f3",
+        "name": "Map EM320-TH for SQL",
+        "func": "// สร้าง msg.params สำหรับ MSSQL-PLUS node\nmsg.params = [\n    { name: 'timestamp', type: 'DateTime', value: msg.payload.gatewayTime },\n    { name: 'site_id', type: 'Int', value: msg.payload.site_id },\n    { name: 'temp', type: 'Float', value: msg.payload.temperature },\n    { name: 'humid', type: 'Float', value: msg.payload.humidity },\n    { name: 'battery', type: 'Float', value: msg.payload.battery }\n];\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1210,
+        "y": 400,
+        "wires": [
+            [
+                "7244446d048fa113",
+                "c881166342849617"
+            ]
+        ]
+    },
+    {
+        "id": "b054707f34ec5632",
+        "type": "function",
+        "z": "5f873d035d5b2570",
+        "g": "cfeef20cfb9274f3",
+        "name": "Map EM500-PT100 for SQL",
+        "func": "// สร้าง msg.params สำหรับ MSSQL-PLUS node\nmsg.params = [\n    { name: 'timestamp', type: 'DateTime', value: msg.payload.gatewayTime },\n    { name: 'site_id', type: 'Int', value: msg.payload.site_id },\n    { name: 'temp', type: 'Float', value: msg.payload.temperature },\n    { name: 'battery', type: 'Float', value: msg.payload.battery }\n];\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1220,
+        "y": 460,
+        "wires": [
+            [
+                "445ddaf2e908ea74"
+            ]
+        ]
+    },
+    {
+        "id": "0ab0c771ce9e3d94",
+        "type": "function",
+        "z": "5f873d035d5b2570",
+        "g": "cfeef20cfb9274f3",
+        "name": "Map WS303 for SQL",
+        "func": "// สร้าง msg.params สำหรับ MSSQL-PLUS node\nmsg.params = [\n    { name: 'timestamp', type: 'DateTime', value: msg.payload.gatewayTime },\n    { name: 'site_id', type: 'Int', value: msg.payload.site_id },\n    { name: 'status', type: 'Int', value: msg.payload.leakage_status },\n    { name: 'battery', type: 'Float', value: msg.payload.battery }\n];\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1200,
+        "y": 520,
+        "wires": [
+            [
+                "d01164d6305e5df2"
+            ]
+        ]
+    },
+    {
+        "id": "49bb08f5fe7d66d4",
+        "type": "function",
+        "z": "5f873d035d5b2570",
+        "g": "cfeef20cfb9274f3",
+        "name": "Map O3 Sensor for SQL",
+        "func": "// สร้าง msg.params สำหรับ MSSQL-PLUS node\nmsg.params = [\n    { name: 'timestamp', type: 'DateTime', value: msg.payload.gatewayTime },\n    { name: 'site_id', type: 'Int', value: msg.payload.site_id },\n    { name: 'oz', type: 'Float', value: msg.payload.o3 }\n];\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1210,
+        "y": 580,
+        "wires": [
+            [
+                "6f7930e71f1d86d3"
+            ]
+        ]
+    },
+    {
+        "id": "7244446d048fa113",
+        "type": "debug",
+        "z": "5f873d035d5b2570",
+        "g": "cfeef20cfb9274f3",
+        "name": "debug 12",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "params",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1500,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "979ce79c483d8662",
+        "type": "debug",
+        "z": "5f873d035d5b2570",
+        "g": "cfeef20cfb9274f3",
+        "name": "debug 15",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 860,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "c881166342849617",
+        "type": "MSSQL",
+        "z": "5f873d035d5b2570",
+        "g": "cfeef20cfb9274f3",
+        "mssqlCN": "098c58aa8e147812",
+        "name": "",
+        "outField": "payload",
+        "returnType": 0,
+        "throwErrors": 1,
+        "query": "INSERT INTO em320_th_data([site_id],[timestamp],[temp],[humid],[battery])\r\n     VALUES\r\n           (@site_id,@timestamp,@temp,@humid,@battery)",
+        "modeOpt": "queryMode",
+        "modeOptType": "query",
+        "queryOpt": "payload",
+        "queryOptType": "editor",
+        "paramsOpt": "params",
+        "paramsOptType": "msg",
+        "rows": "rows",
+        "rowsType": "msg",
+        "parseMustache": true,
+        "params": [],
+        "x": 1520,
+        "y": 400,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "445ddaf2e908ea74",
+        "type": "MSSQL",
+        "z": "5f873d035d5b2570",
+        "g": "cfeef20cfb9274f3",
+        "mssqlCN": "098c58aa8e147812",
+        "name": "",
+        "outField": "payload",
+        "returnType": 0,
+        "throwErrors": 1,
+        "query": "INSERT INTO em500_pt100_data([site_id],[timestamp],[temp],[battery])\r\n     VALUES\r\n           (@site_id,@timestamp,@temp,@battery)\r\n\r\n\r\n",
+        "modeOpt": "queryMode",
+        "modeOptType": "query",
+        "queryOpt": "payload",
+        "queryOptType": "editor",
+        "paramsOpt": "params",
+        "paramsOptType": "msg",
+        "rows": "rows",
+        "rowsType": "msg",
+        "parseMustache": true,
+        "params": [],
+        "x": 1520,
+        "y": 460,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d01164d6305e5df2",
+        "type": "MSSQL",
+        "z": "5f873d035d5b2570",
+        "g": "cfeef20cfb9274f3",
+        "mssqlCN": "098c58aa8e147812",
+        "name": "",
+        "outField": "payload",
+        "returnType": 0,
+        "throwErrors": 1,
+        "query": "INSERT INTO ws303_data([site_id],[timestamp],[water_leak],[battery])\r\n     VALUES\r\n           (@site_id,@timestamp,@status,@battery)\r\n\r\n",
+        "modeOpt": "queryMode",
+        "modeOptType": "query",
+        "queryOpt": "payload",
+        "queryOptType": "editor",
+        "paramsOpt": "params",
+        "paramsOptType": "msg",
+        "rows": "rows",
+        "rowsType": "msg",
+        "parseMustache": true,
+        "params": [],
+        "x": 1520,
+        "y": 520,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6f7930e71f1d86d3",
+        "type": "MSSQL",
+        "z": "5f873d035d5b2570",
+        "g": "cfeef20cfb9274f3",
+        "mssqlCN": "098c58aa8e147812",
+        "name": "",
+        "outField": "payload",
+        "returnType": 0,
+        "throwErrors": 1,
+        "query": "INSERT INTO [o3_data]([site_id],[timestamp],[oz])\r\n     VALUES\r\n           (@site_id,@timestamp,@oz)",
+        "modeOpt": "queryMode",
+        "modeOptType": "query",
+        "queryOpt": "payload",
+        "queryOptType": "editor",
+        "paramsOpt": "params",
+        "paramsOptType": "msg",
+        "rows": "rows",
+        "rowsType": "msg",
+        "parseMustache": true,
+        "params": [],
+        "x": 1520,
+        "y": 580,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "03d567ab4fec6b0b",
+        "type": "comment",
+        "z": "5f873d035d5b2570",
+        "g": "cfeef20cfb9274f3",
+        "name": "save raw data from sensors",
+        "info": "",
+        "x": 580,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "dfbb42144d9ce38b",
+        "type": "link out",
+        "z": "5f873d035d5b2570",
+        "g": "cfeef20cfb9274f3",
+        "name": "link out 1",
+        "mode": "link",
+        "links": [
+            "ce70627a65ade726",
+            "6e1cbfa6bedf8272"
+        ],
+        "x": 815,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "e07348dcf42838c3",
+        "type": "function",
+        "z": "5f873d035d5b2570",
+        "g": "471442d5d925c5c7",
+        "name": "function 4",
+        "func": "let dat = msg.payload\n\n// ตัวอย่าง SMTP config\nconst smtpConfig = {\n    host: dat.host,\n    port: dat.port,\n    secure: true,\n    user: dat.user,\n    pass: dat.pass,\n    to: dat.to\n};\n\n// เก็บใน global context\nglobal.set(\"mailConfig\", smtpConfig);\n\nnode.status({fill:\"green\", shape:\"dot\", text:\"SMTP config saved\"});\nmsg.payload = \"save success\";\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 860,
+        "y": 780,
+        "wires": [
+            [
+                "8cb554b691fb6d7f"
+            ]
+        ]
+    },
+    {
+        "id": "9c1cee12b03b84c8",
+        "type": "function",
+        "z": "5f873d035d5b2570",
+        "g": "471442d5d925c5c7",
+        "name": "function 5",
+        "func": "const smtp = global.get(\"mailConfig\");\nmsg.payload = smtp;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 780,
+        "wires": [
+            [
+                "1e8c102c8677ba6f",
+                "1b4965497546a093"
+            ]
+        ]
+    },
+    {
+        "id": "1b4965497546a093",
+        "type": "debug",
+        "z": "5f873d035d5b2570",
+        "g": "471442d5d925c5c7",
+        "name": "debug 6",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 700,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "1e8c102c8677ba6f",
+        "type": "ui-form",
+        "z": "5f873d035d5b2570",
+        "g": "471442d5d925c5c7",
+        "name": "",
+        "group": "414d788c4850f426",
+        "label": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "options": [
+            {
+                "label": "Host",
+                "key": "host",
+                "type": "dropdown",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Port",
+                "key": "port",
+                "type": "text",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Email",
+                "key": "user",
+                "type": "email",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Password",
+                "key": "pass",
+                "type": "password",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "To",
+                "key": "to",
+                "type": "email",
+                "required": true,
+                "rows": null
+            }
+        ],
+        "formValue": {
+            "host": "",
+            "port": "",
+            "user": "",
+            "pass": "",
+            "to": ""
+        },
+        "payload": "",
+        "submit": "save",
+        "cancel": "clear",
+        "resetOnSubmit": true,
+        "topic": "payload",
+        "topicType": "msg",
+        "splitLayout": "",
+        "className": "",
+        "passthru": false,
+        "dropdownOptions": [
+            {
+                "dropdown": "host",
+                "value": "smtp.gmail.com",
+                "label": "Gmail"
+            },
+            {
+                "dropdown": "host",
+                "value": "smtp.office365.com",
+                "label": "Outlook"
+            }
+        ],
+        "x": 690,
+        "y": 780,
+        "wires": [
+            [
+                "e07348dcf42838c3"
+            ]
+        ]
+    },
+    {
+        "id": "6fdf661a9e2910b2",
+        "type": "ui-event",
+        "z": "5f873d035d5b2570",
+        "g": "471442d5d925c5c7",
+        "ui": "1a62dc7ae70f811e",
+        "name": "",
+        "x": 350,
+        "y": 780,
+        "wires": [
+            [
+                "9c1cee12b03b84c8"
+            ]
+        ]
+    },
+    {
+        "id": "8cb554b691fb6d7f",
+        "type": "ui-notification",
+        "z": "5f873d035d5b2570",
+        "g": "471442d5d925c5c7",
+        "ui": "1a62dc7ae70f811e",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "3",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "raw": false,
+        "className": "",
+        "name": "",
+        "x": 1040,
+        "y": 780,
+        "wires": [
+            [
+                "9c1cee12b03b84c8"
+            ]
+        ]
+    },
+    {
+        "id": "6e1cbfa6bedf8272",
+        "type": "link in",
+        "z": "5f873d035d5b2570",
+        "g": "1bc1d8215dfd6ea4",
+        "name": "link in 2",
+        "links": [
+            "dfbb42144d9ce38b"
+        ],
+        "x": 325,
+        "y": 920,
+        "wires": [
+            [
+                "f7a10a0488c17971",
+                "dd29b19dd51d1e4b"
+            ]
+        ]
+    },
+    {
+        "id": "f7a10a0488c17971",
+        "type": "debug",
+        "z": "5f873d035d5b2570",
+        "g": "1bc1d8215dfd6ea4",
+        "name": "debug 7",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 920,
+        "wires": []
+    },
+    {
+        "id": "dd29b19dd51d1e4b",
+        "type": "function",
+        "z": "5f873d035d5b2570",
+        "g": "1bc1d8215dfd6ea4",
+        "name": "topic email",
+        "func": "let data = msg.payload;\n\nlet date = data.gatewayTime ? new Date(data.gatewayTime) : new Date();\nmsg.timestamp = date.toLocaleString(\"th-TH\", {\n    timeZone: \"Asia/Bangkok\",\n    year: \"numeric\",\n    month: \"2-digit\",\n    day: \"2-digit\",\n    hour: \"2-digit\",\n    minute: \"2-digit\",\n    second: \"2-digit\",\n    hour12: false\n});\n\n// message alert\nif(msg.deviceType === 'EM320-TH' && msg.payload.alert === true){\n    msg.topics = \"🚨 High Temperature/High Humidity Alert 🚨\"\n    msg.value = `Temperature : ${data.temperature} °C<br>Humidity : ${data.humidity} %RH`;\n    msg.deviceId = data.deviceName;\n}else if(msg.deviceType === 'EM500-PT100' && msg.payload.alert === true){\n    msg.topics = \"🚨 High Temperature Alert 🚨\"\n    msg.value = `Temperature : ${data.temperature} °C`;\n    msg.deviceId = data.deviceName;\n}else if(msg.deviceType === 'WS303' && msg.payload.alert === true){\n    msg.topics = \"🚨 WATER LEAK DETECTED 🚨\"\n    msg.value = \"Status : Water leak detected.\";\n    msg.deviceId = data.deviceName;\n}else if(msg.deviceType === 'O3' && msg.payload.alert === true){\n    msg.topics = \"🚨 High Ozone Alert 🚨\"\n    msg.value = `oz : ${data.temperature} ppm`;  \n    msg.deviceId = data.deviceName;\n}else{\n    return null;\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 530,
+        "y": 1020,
+        "wires": [
+            [
+                "a89c6a3b22bea6f3",
+                "2cd6f0258ae0f7ec"
+            ]
+        ]
+    },
+    {
+        "id": "2cd6f0258ae0f7ec",
+        "type": "template",
+        "z": "5f873d035d5b2570",
+        "g": "1bc1d8215dfd6ea4",
+        "name": "html",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>รายงานการแจ้งเตือนเซ็นเซอร์</title>\n    <script src=\"https://cdn.tailwindcss.com\"></script>\n    <style>\n        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');\n        \n        body {\n            font-family: 'Kanit', sans-serif;\n        }\n        \n        .email-container {\n            max-width: 600px;\n            margin: 0 auto;\n            background: white;\n        }\n        \n        .status-badge {\n            display: inline-block;\n            padding: 4px 12px;\n            border-radius: 20px;\n            font-size: 12px;\n            font-weight: 600;\n            text-transform: uppercase;\n        }\n        \n        .status-normal { background: #dcfce7; color: #166534; }\n        .status-warning { background: #fef3c7; color: #92400e; }\n        .status-critical { background: #fecaca; color: #991b1b; }\n        \n        .sensor-card {\n            border: 1px solid #e5e7eb;\n            border-radius: 8px;\n            padding: 16px;\n            margin-bottom: 12px;\n            background: #f9fafb;\n        }\n        \n        .alert-item {\n            border-left: 4px solid #ef4444;\n            padding: 12px 16px;\n            margin-bottom: 8px;\n            background: #fef2f2;\n        }\n        \n\n        \n        @media (max-width: 600px) {\n            .email-container {\n                margin: 0 10px;\n            }\n        }\n    </style>\n</head>\n<body class=\"bg-gray-50\">\n    <!-- Email Template Preview -->\n    <div class=\"email-container\">\n        <!-- Email Header -->\n        <div style=\"background-color: #1e40af; background: linear-gradient(135deg, #1e40af 0%, #3730a3 100%); color: white; padding: 24px; text-align: center;\">\n            <h1 style=\"margin: 0; font-size: 24px; font-weight: bold; font-family: 'Kanit', sans-serif, Arial;\">SENSOR REPORT</h1>\n            <p style=\"margin: 8px 0 0 0; opacity: 0.9; font-family: 'Kanit', sans-serif, Arial;\" id=\"emailDate\">{{timestamp}}</p>\n        </div>\n\n        <!-- Critical Alerts -->\n        <div style=\"padding: 24px; border-bottom: 1px solid #e5e7eb;\" id=\"criticalSection\">\n            <h2 style=\"color: #dc2626; margin: 0 0 16px 0; font-size: 18px;\">{{topics}}</h2>\n            <div id=\"criticalAlerts\">\n                <div class=\"alert-item\">\n                    {{!-- <div style=\"font-weight: 600; color: #991b1b; margin-bottom: 4px;\"></div> --}}\n                    <div style=\"color: #374151; font-size: 14px;\">Site ID : {{deviceId}}</div>\n                    <div style=\"color: #374151; font-size: 14px;\">{{{value}}}</div>\n                    <div style=\"color: #374151; font-size: 14px;\">Time : {{timestamp}}</div>\n                    <div style=\"color: #374151; font-size: 14px;\">Please inspect the location IMMEDIATELY</div>\n                </div>\n            </div>\n        </div>\n\n\n        <!-- Footer -->\n        <div style=\"padding: 24px; background: #f9fafb; text-align: center; color: #6b7280; font-size: 12px;\">\n            <p style=\"margin: 0;\">รายงานนี้ถูกสร้างโดยระบบแจ้งเตือนเซ็นเซอร์อัตโนมัติ</p>\n            <p style=\"margin: 4px 0 0 0;\">หากมีคำถาม กรุณาติดต่อทีมเทคนิค</p>\n        </div>\n    </div>\n  </body>",
+        "x": 710,
+        "y": 1020,
+        "wires": [
+            [
+                "af93d58b5ad30dab"
+            ]
+        ]
+    },
+    {
+        "id": "b6d3d0ff26a9ac7d",
+        "type": "debug",
+        "z": "5f873d035d5b2570",
+        "g": "1bc1d8215dfd6ea4",
+        "name": "debug 8",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1130,
+        "y": 1080,
+        "wires": []
+    },
+    {
+        "id": "af93d58b5ad30dab",
+        "type": "function",
+        "z": "5f873d035d5b2570",
+        "g": "1bc1d8215dfd6ea4",
+        "name": "Transactional Emails",
+        "func": "let data = msg.payload;\nconst smtp = global.get(\"mailConfig\");\nmsg.payload={\n    \"smtp\":smtp.host,\n    \"port\" : smtp.port,\n    \"secure\":smtp.secure,\n    \"email_send\":smtp.user,\n    \"pass\":smtp.pass,\n    \"email_receive\":smtp.to,\n    \"topic\": msg.topics,\n    \"html\":msg.payload   \n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 920,
+        "y": 1020,
+        "wires": [
+            [
+                "b6d3d0ff26a9ac7d",
+                "e8b41e7370abdea1"
+            ]
+        ]
+    },
+    {
+        "id": "3cd08de458d61fa1",
+        "type": "inject",
+        "z": "5f873d035d5b2570",
+        "g": "1bc1d8215dfd6ea4",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "deviceType",
+                "v": "EM320-TH",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"devEUI\":\"24e124136d116670\",\"deviceName\":\"TH-Outside\",\"gatewayTime\":\"2025-11-07T06:55:22.235Z\",\"humidity\":50.5,\"temperature\":25.1,\"battery\":null,\"site_id\":18,\"alert\":true}",
+        "payloadType": "json",
+        "x": 370,
+        "y": 1080,
+        "wires": [
+            [
+                "dd29b19dd51d1e4b"
+            ]
+        ]
+    },
+    {
+        "id": "a89c6a3b22bea6f3",
+        "type": "debug",
+        "z": "5f873d035d5b2570",
+        "g": "1bc1d8215dfd6ea4",
+        "name": "debug 9",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 720,
+        "y": 1080,
+        "wires": []
+    },
+    {
+        "id": "929fa2823cc34f2e",
+        "type": "comment",
+        "z": "5f873d035d5b2570",
+        "g": "1bc1d8215dfd6ea4",
+        "name": "แก้ data ที่ผูกกับ OZ",
+        "info": "",
+        "x": 550,
+        "y": 980,
+        "wires": []
+    },
+    {
+        "id": "8a92e498bfd00196",
+        "type": "comment",
+        "z": "5f873d035d5b2570",
+        "g": "1bc1d8215dfd6ea4",
+        "name": "Notification",
+        "info": "",
+        "x": 760,
+        "y": 920,
+        "wires": []
+    },
+    {
+        "id": "e8b41e7370abdea1",
+        "type": "http request",
+        "z": "5f873d035d5b2570",
+        "g": "1bc1d8215dfd6ea4",
+        "name": "",
+        "method": "POST",
+        "ret": "txt",
+        "paytoqs": "body",
+        "url": "http://192.168.3.111:8001/api/v1/sendmail",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "bearer",
+        "senderr": false,
+        "headers": [
+            {
+                "keyType": "other",
+                "keyValue": "Content-Type",
+                "valueType": "other",
+                "valueValue": "application/json"
+            }
+        ],
+        "x": 1160,
+        "y": 1020,
+        "wires": [
+            [
+                "be774bbd04f5e4e3"
+            ]
+        ]
+    },
+    {
+        "id": "be774bbd04f5e4e3",
+        "type": "debug",
+        "z": "5f873d035d5b2570",
+        "g": "1bc1d8215dfd6ea4",
+        "name": "debug 10",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1330,
+        "y": 1020,
+        "wires": []
+    },
+    {
+        "id": "d5d0a6ffe0bd6867",
+        "type": "comment",
+        "z": "5f873d035d5b2570",
+        "g": "471442d5d925c5c7",
+        "name": "Dashboard admin",
+        "info": "",
+        "x": 500,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "098c58aa8e147812",
+        "type": "MSSQL-CN",
+        "tdsVersion": "7_4",
+        "name": "THAIINDOKORDSA",
+        "server": "database",
+        "port": "1433",
+        "encyption": false,
+        "trustServerCertificate": true,
+        "database": "MyIoTDB",
+        "useUTC": false,
+        "connectTimeout": "15000",
+        "requestTimeout": "15000",
+        "cancelTimeout": "5000",
+        "pool": "5",
+        "parseJSON": false,
+        "enableArithAbort": true,
+        "readOnlyIntent": false
+    },
+    {
+        "id": "f4f8377b6e1acb85",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "broker",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "5",
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "414d788c4850f426",
+        "type": "ui-group",
+        "name": "email config",
+        "page": "406cb19b42a57d35",
+        "width": "20",
+        "height": 1,
+        "order": 1,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "1a62dc7ae70f811e",
+        "type": "ui-base",
+        "name": "Admin",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "406cb19b42a57d35",
+        "type": "ui-page",
+        "name": "Alert settings",
+        "ui": "1a62dc7ae70f811e",
+        "path": "/page1",
+        "icon": "email",
+        "layout": "notebook",
+        "theme": "44684e71cbe28b5f",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "44684e71cbe28b5f",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094ce",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    }
+]

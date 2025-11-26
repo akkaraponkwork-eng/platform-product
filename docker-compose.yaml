@@ -1,0 +1,97 @@
+version: '3'
+
+services:
+
+  # MQTT Broker
+  broker:
+    image: emqx/emqx:latest
+    container_name: broker
+    restart: always
+    ports:
+      - "1883:1883"
+      - "18083:18083"
+    environment:
+      - EMQX_NAME=emqx
+      - EMQX_HOST=node1.emqx.io
+      - EMQX_NODE__COOKIE=secretcookie
+      - EMQX_ALLOW_ANONYMOUS=true
+      - EMQX_LISTENER__TCP__EXTERNAL=1883
+      - EMQX_DASHBOARD__LISTENER__HTTP=18083
+      - EMQX_DASHBOARD__DEFAULT_USER__LOGIN=admin
+      - EMQX_DASHBOARD__DEFAULT_USER__PASSWORD=public
+      - TZ=Asia/Bangkok
+    volumes:
+      - broker-data:/opt/emqx/data
+      - broker-log:/opt/emqx/log
+
+  # Node-RED
+  backend_platform:
+    image: nodered/node-red:latest
+    container_name: backend_platform
+    restart: always
+    ports:
+      - "18800:1880"
+    environment:
+      - TZ=Asia/Bangkok
+    volumes:
+      - backend-data:/data
+  
+  # SQL Server
+  database:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: database
+    restart: always
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "P@ssw0rd!@#$"
+    ports:
+      - "14333:1433"
+    volumes:
+      - database-data:/var/opt/mssql
+
+  # Grafana
+  dashboards:
+    image: grafana/grafana:12.2.1
+    container_name: dashboards
+    restart: always
+    ports:
+      - "3030:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=*
+    volumes:
+      - grafana-data:/var/lib/grafana
+
+  # Portainer  
+  portainer:
+    image: portainer/portainer-ce:latest
+    container_name: portainer
+    restart: always
+    ports:
+      - "8000:8000"
+      - "9443:9443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data
+  
+  exportdata:
+    image: akkarapon01/exportdata-platform:latest
+    container_name: exportdata
+    restart: always
+    ports:
+      - "8080:8001"
+    environment:
+      - DB_SERVER=''
+      - DB_NAME=''
+      - DB_USER=''
+      - DB_PASSWORD=''
+      - DB_PORT='14333'
+
+volumes:
+  broker-data:
+  broker-log:
+  backend-data:
+  database-data:
+  grafana-data:
+  portainer_data:
